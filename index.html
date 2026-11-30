@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gigi Viandas | Comida Casera y Saludable — San Carlos de Bariloche</title>
+  <meta name="description" content="Pedí tus viandas caseras, saludables y abundantes online en San Carlos de Bariloche. Planes semanales, quincenales y mensuales. Opciones Sin TACC, Sin Sal, Vegetarianas y Fit.">
+  <meta name="theme-color" content="#FCF9F5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gigi Viandas">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+
+  <!-- Tipografías Google Fonts cálidas y editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- Barra de anuncio superior -->
+  <div class="top-banner" role="region" aria-label="Horarios y estado del servicio">
+    <div class="top-banner-inner">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span><strong>Pedidos para hoy de 08:00 a 12:00 hs</strong> · Entregas al mediodía en Bariloche · ¡Si pedís el día anterior asegurás tu menú!</span>
+      <span class="demo-chip">Versión Demo</span>
+    </div>
+  </div>
+
+  <!-- Header App + Desktop -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Ir al inicio de Gigi Viandas">
+        <img src="./assets/logo-gigi.png" alt="Logo Gigi Viandas" class="brand-logo" width="46" height="46">
+        <div class="brand-text">
+          <span class="brand-name">Gigi Viandas</span>
+          <span class="brand-sub">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Bariloche · Catedral
+          </span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link active" data-nav="inicio">Inicio</a>
+        <a href="#menu-dia" class="nav-link" data-nav="menu-dia">Menú Semanal</a>
+        <a href="#catalogo" class="nav-link" data-nav="catalogo">Viandas</a>
+        <a href="#planes" class="nav-link" data-nav="planes">Planes</a>
+        <a href="#especiales" class="nav-link" data-nav="especiales">Especiales</a>
+        <a href="#como-pedir" class="nav-link" data-nav="como-pedir">Cómo Pedir</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btnOpenOrders" aria-label="Ver mis pedidos" title="Mis pedidos">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="6" height="4" x="9" y="3" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+        </button>
+
+        <button type="button" class="cart-trigger-desktop" id="btnOpenCartHeader" aria-label="Abrir mi pedido">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge-pill" id="headerCartCount">0</span>
+          <span class="cart-subtotal-header" id="headerCartSubtotal">$0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         SECCIÓN 1: HERO EDITORIAL CÁLIDO
+         ================================================================ -->
+    <section id="inicio" class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>Comida casera premium · San Carlos de Bariloche</span>
+            </div>
+
+            <h1 class="hero-title">
+              Vos vivís tranquila,<br>
+              <span>yo cocino por vos.</span>
+            </h1>
+
+            <p class="hero-lead">
+              ¿Cansada de pensar qué comer todos los días? Te ayudamos a despreocuparte con viandas frescas, abundantes y saludables elaboradas a pedido con ingredientes seleccionados.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#catalogo" class="btn btn-primary">
+                <span>Pedir viandas ahora</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#planes" class="btn btn-secondary">
+                <span>Ver Planes (hasta 20% OFF)</span>
+              </a>
+            </div>
+
+            <div class="hero-trust-strip">
+              <span class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                +20 opciones rotativas
+              </span>
+              <span class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Sin TACC, Sin Sal &amp; Fit
+              </span>
+              <span class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Envío gratis desde $45.000
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-img-frame">
+              <img src="./assets/hero-viandas.jpg" alt="Viandas caseras frescas de Gigi Viandas en envases kraft ecológicos" width="1200" height="670">
+            </div>
+            <div class="hero-float-pill">Elaboración artesanal diaria</div>
+            <div class="hero-float-badge">
+              <img src="./assets/logo-gigi.png" alt="" width="38" height="38">
+              <div>
+                <strong>+2.200 seguidores en BRC</strong>
+                <small>@gigiviandasbrc · Porciones abundantes</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN 2: MENÚ SEMANAL PROGRAMADO (LUNES A VIERNES)
+         ================================================================ -->
+    <section id="menu-dia" class="section">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">Menú diferente todos los días</span>
+            <h2 class="section-title">Sugerido de la semana</h2>
+          </div>
+          <p class="section-desc">
+            Elegí el día para ver nuestro plato principal recomendado. También podés pedir cualquier especialidad de la carta o personalizarlo a tu gusto.
+          </p>
+        </div>
+
+        <div class="weekly-strip-card">
+          <div class="day-tabs" id="weeklyDayTabs" role="tablist" aria-label="Días de la semana"></div>
+          <div id="weeklyFeaturePanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN 3: TIENDA / CATÁLOGO COMPLETO DE VIANDAS
+         ================================================================ -->
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">Carta artesanal a pedido</span>
+            <h2 class="section-title">Elegí tus viandas</h2>
+          </div>
+          <p class="section-desc">
+            Tocá cualquier plato para adaptarlo Sin TACC, Sin Sal, cambiar la guarnición o sumar proteína extra.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="search-row">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="searchInput" class="search-input" placeholder="Buscá pollo, pastas, guiso, trucha, quinoa, tarta..." aria-label="Buscar viandas">
+              <button type="button" id="searchClear" class="search-clear" aria-label="Limpiar búsqueda">&times;</button>
+            </div>
+            <span class="catalog-count" id="catalogCount">12 opciones disponibles</span>
+          </div>
+
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Categorías de viandas"></div>
+
+          <div class="diet-row" id="dietFiltersRow" aria-label="Filtros especiales">
+            <span class="diet-label">Filtrar por opción:</span>
+          </div>
+        </div>
+
+        <div class="dishes-grid" id="dishesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN 4: PLANES SEMANALES, QUINCENALES Y MENSUALES
+         ================================================================ -->
+    <section id="planes" class="section plans-band">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">Ahorrá tiempo y dinero</span>
+            <h2 class="section-title">Planes semanales, quincenales y mensuales</h2>
+          </div>
+          <p class="section-desc">
+            Elegí el enfoque nutricional que necesitás y sumá tu pack al carrito con precio especial y envío bonificado.
+          </p>
+        </div>
+
+        <div class="plan-profile-bar">
+          <div class="plan-profile-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+            <span>Paso 1 · Elegí el estilo de alimentación para tu plan:</span>
+          </div>
+          <div class="plan-profile-pills" id="planProfilePills"></div>
+        </div>
+
+        <div class="plans-grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN 5: OPCIONES ESPECIALES & COMPROMISO ARTESANAL
+         ================================================================ -->
+    <section id="especiales" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Adaptado a tu necesidad</span>
+          <h2 class="section-title">Opciones especiales y nutrición personalizada</h2>
+          <p class="section-desc">
+            Contamos con formación en nutrición deportiva y elaboramos cada vianda de manera dedicada para que comas rico, sano y sin preocupaciones.
+          </p>
+        </div>
+
+        <div class="specialties-grid" id="specialtiesGrid"></div>
+
+        <div class="quote-card">
+          <img src="./assets/logo-gigi.png" alt="Gigi Viandas">
+          <div>
+            <p class="quote-text">
+              “No hacemos viandas en serie. Elaboramos cada menú con dedicación, ingredientes de calidad y opciones adaptadas a cada necesidad.”
+            </p>
+            <div class="quote-author">— Gigi Viandas · Elaboración artesanal en Bariloche</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN 6: CÓMO PEDIR + UBICACIÓN Y HORARIOS
+         ================================================================ -->
+    <section id="como-pedir" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Simple y rápido</span>
+          <h2 class="section-title">¿Cómo funciona tu pedido online?</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Elegí tus viandas o plan</h3>
+            <p>Explorá el menú semanal, elegí platos individuales o un plan de 5, 10 o 20 viandas.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Personalizá a tu gusto</h3>
+            <p>Indicá si necesitás menú Sin TACC, Sin Sal, extra proteína o cambios de guarnición.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Pagá online o al recibir</h3>
+            <p>Elegí Mercado Pago, tarjeta de crédito/débito, transferencia (5% OFF) o efectivo.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">4</div>
+            <h3>Recibí al mediodía</h3>
+            <p>Te lo llevamos a domicilio en Bariloche o lo retirás a metros de la Catedral.</p>
+          </article>
+        </div>
+
+        <div class="info-banner-grid">
+          <div class="info-tile">
+            <div class="info-tile-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Horarios de pedidos</strong>
+              <span>Tomamos pedidos con anticipación (ideal el día anterior) y de 08:00 a 12:00 hs para el mismo día. Entregas al mediodía.</span>
+            </div>
+          </div>
+
+          <div class="info-tile">
+            <div class="info-tile-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong>Ubicación y envíos</strong>
+              <span>Estamos a metros de la Catedral de Bariloche. Envíos a domicilio en todo el ejido urbano (gratis desde $45.000).</span>
+            </div>
+          </div>
+
+          <div class="info-tile">
+            <div class="info-tile-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <strong>Consultas directas</strong>
+              <span>WhatsApp <strong>11 5574-0073</strong> · Instagram <strong>@gigiviandasbrc</strong>. ¡Respondemos rápido todas tus dudas!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link">
+            <img src="./assets/logo-gigi.png" alt="Gigi Viandas" class="brand-logo" width="44" height="44">
+            <div class="brand-text">
+              <span class="brand-name">Gigi Viandas</span>
+              <span class="brand-sub">by El Chúcaro · Bari Viandas</span>
+            </div>
+          </div>
+          <p class="footer-brand-desc">
+            Comida casera, abundante y elaborada especialmente para vos en San Carlos de Bariloche, Patagonia Argentina.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Accesos rápidos</h3>
+          <ul class="footer-list">
+            <li><a href="#menu-dia">Menú de la semana</a></li>
+            <li><a href="#catalogo">Catálogo de viandas</a></li>
+            <li><a href="#planes">Planes semanales y mensuales</a></li>
+            <li><a href="#especiales">Menú Celíaco, Sin Sal &amp; Fit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contacto Bariloche</h3>
+          <ul class="footer-list">
+            <li>A metros de la Catedral de Bariloche</li>
+            <li><a href="https://wa.me/5491155740073" target="_blank" rel="noopener">WhatsApp: 11 5574-0073</a></li>
+            <li><a href="https://www.instagram.com/gigiviandasbrc/" target="_blank" rel="noopener">Instagram: @gigiviandasbrc</a></li>
+            <li>Medios de pago: Mercado Pago, Tarjetas, Transferencia y Efectivo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Gigi Viandas · JAL Servicios Gastronómicos SAS — San Carlos de Bariloche, Argentina.</span>
+        <span>Tienda Web App Demostrativa · Los pagos son simulados sin cobro real.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pill flotante de carrito (solo móvil cuando hay productos) -->
+  <button type="button" class="floating-cart-bar" id="floatingCartBar" aria-label="Ver mi pedido">
+    <span class="floating-cart-left">
+      <span class="floating-cart-count" id="floatingCartCount">0</span>
+      <span>Ver mi pedido</span>
+    </span>
+    <strong id="floatingCartTotal">$0</strong>
+  </button>
+
+  <!-- Navegación Inferior Estilo App Móvil -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación rápida móvil">
+    <a href="#inicio" class="bottom-nav-item active" data-mobile-nav="inicio">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#catalogo" class="bottom-nav-item" data-mobile-nav="catalogo">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <span>Menú</span>
+    </a>
+    <a href="#planes" class="bottom-nav-item" data-mobile-nav="planes">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+      <span>Planes</span>
+    </a>
+    <button type="button" class="bottom-nav-item" id="btnMobileCart" data-mobile-nav="pedido">
+      <span class="bottom-nav-badge" id="mobileCartBadge">0</span>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Pedido</span>
+    </button>
+  </nav>
+
+  <!-- Overlay global -->
+  <div class="overlay" id="globalOverlay"></div>
+
+  <!-- ================================================================
+       DRAWER CARRITO DE COMPRAS
+       ================================================================ -->
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-header">
+      <h2 id="cartDrawerTitle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Tu Pedido
+      </h2>
+      <button type="button" class="close-btn" data-close-drawer aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <div class="drawer-footer" id="cartDrawerFooter"></div>
+  </aside>
+
+  <!-- ================================================================
+       MODAL PERSONALIZAR VIANDA
+       ================================================================ -->
+  <div class="modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="dishModalTitle">Personalizar vianda</h3>
+        <button type="button" class="close-btn" data-close-modal="dishModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="dishModalBody"></div>
+      <div class="modal-footer" id="dishModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL CHECKOUT Y PAGO FICTICIO (TARJETA / MERCADO PAGO / TRANSF / EFECTIVO)
+       ================================================================ -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-panel wide">
+      <div class="modal-header">
+        <h3 id="checkoutModalTitle">Finalizar Pedido</h3>
+        <button type="button" class="close-btn" data-close-modal="checkoutModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="checkoutModalBody"></div>
+      <div class="modal-footer" id="checkoutModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL MIS PEDIDOS (HISTORIAL LOCAL)
+       ================================================================ -->
+  <div class="modal" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="ordersModalTitle">Mis Pedidos</h3>
+        <button type="button" class="close-btn" data-close-modal="ordersModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="ordersModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

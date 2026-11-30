@@ -1,0 +1,27 @@
+{
+  "name": "Gigi Viandas — Tienda Online Bariloche",
+  "short_name": "Gigi Viandas",
+  "description": "Comida casera, abundante y saludable en San Carlos de Bariloche. Pedí tus viandas y planes semanales online.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FCF9F5",
+  "theme_color": "#FCF9F5",
+  "lang": "es-AR",
+  "categories": ["food", "shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/logo-gigi.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

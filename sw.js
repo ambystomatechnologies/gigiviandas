@@ -1,5 +1,5 @@
 /* Gigi Viandas — Service Worker minimalista (Network-First) para PWA en GitHub Pages */
-const CACHE_NAME = "gigi-viandas-v2";
+const CACHE_NAME = "gigi-viandas-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",

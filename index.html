@@ -6,13 +6,16 @@
   <title>Gigi Viandas | Comida Casera y Saludable — San Carlos de Bariloche</title>
   <meta name="description" content="Pedí tus viandas caseras, saludables y abundantes online en San Carlos de Bariloche. Planes semanales, quincenales y mensuales. Opciones Sin TACC, Sin Sal, Vegetarianas y Fit.">
   <meta name="theme-color" content="#FCF9F5">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Gigi Viandas">
+  <meta name="format-detection" content="telephone=no">
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
-  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
 
   <!-- Tipografías Google Fonts cálidas y editoriales -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +31,6 @@
     <div class="top-banner-inner">
       <span class="live-dot" aria-hidden="true"></span>
       <span><strong>Pedidos para hoy de 08:00 a 12:00 hs</strong> · Entregas al mediodía en Bariloche · ¡Si pedís el día anterior asegurás tu menú!</span>
-      <span class="demo-chip">Versión Demo</span>
     </div>
   </div>
 
@@ -56,6 +58,12 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="btn-install-header" id="btnInstallApp" aria-label="Instalar App">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span class="install-label-full">Instalar App</span>
+          <span class="install-label-short">Instalar</span>
+        </button>
+
         <button type="button" class="icon-btn" id="btnOpenOrders" aria-label="Ver mis pedidos" title="Mis pedidos">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="6" height="4" x="9" y="3" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
         </button>
@@ -446,6 +454,19 @@
         <button type="button" class="close-btn" data-close-modal="ordersModal" aria-label="Cerrar">&times;</button>
       </div>
       <div class="modal-body" id="ordersModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL INSTALAR APP (iOS / ANDROID / PC)
+       ================================================================ -->
+  <div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="installModalTitle">Instalar Gigi Viandas</h3>
+        <button type="button" class="close-btn" data-close-modal="installModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="installModalBody"></div>
     </div>
   </div>
 

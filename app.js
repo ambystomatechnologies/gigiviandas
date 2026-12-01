@@ -46,7 +46,8 @@
       },
       cashPayWith: "",
       lastOrder: null
-    }
+    },
+    deferredInstallPrompt: null
   };
 
   /* ------------------------------------------------------------------------
@@ -1102,6 +1103,132 @@
   }
 
   /* ------------------------------------------------------------------------
+     PWA: Detección de app instalada (Android / iOS / PC) y Modal de Instalación
+     ------------------------------------------------------------------------ */
+  function isRunningStandalone() {
+    const mqStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      window.matchMedia("(display-mode: minimal-ui)").matches;
+    const iosStandalone = window.navigator.standalone === true;
+    const androidTwa = document.referrer.startsWith("android-app://");
+    return mqStandalone || iosStandalone || androidTwa;
+  }
+
+  function detectDevicePlatform() {
+    const ua = navigator.userAgent || "";
+    const isIPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || isIPadOS;
+    const isAndroid = /Android/i.test(ua);
+    const isInAppBrowser = /Instagram|FBAN|FBAV|Line|MicroMessenger/i.test(ua);
+    const isIOSSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua) && !isInAppBrowser;
+    return { isIOS, isAndroid, isIOSSafari, isInAppBrowser };
+  }
+
+  function syncInstallButtonVisibility() {
+    const installed = isRunningStandalone();
+    document.body.classList.toggle("is-standalone", installed);
+    const btn = document.getElementById("btnInstallApp");
+    if (btn) {
+      btn.hidden = installed;
+    }
+  }
+
+  async function handleInstallClick() {
+    if (isRunningStandalone()) {
+      syncInstallButtonVisibility();
+      return;
+    }
+
+    // En Android / Chrome / Edge: disparar instalación nativa directa si está lista
+    if (state.deferredInstallPrompt) {
+      try {
+        const promptEvent = state.deferredInstallPrompt;
+        state.deferredInstallPrompt = null;
+        promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          syncInstallButtonVisibility();
+          showToast("¡Instalando Gigi Viandas en tu dispositivo!", "success");
+        }
+        return;
+      } catch {
+        /* fallback al modal de ayuda */
+      }
+    }
+
+    renderInstallModal();
+    openModal("installModal");
+  }
+
+  function renderInstallModal() {
+    const body = document.getElementById("installModalBody");
+    const { isIOS, isIOSSafari, isInAppBrowser } = detectDevicePlatform();
+    const canNativePrompt = Boolean(state.deferredInstallPrompt);
+
+    const iosShareSvg = `<span class="ios-share-inline" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></span>`;
+
+    const iosBlock = `
+      <div style="margin-bottom:14px;">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--ink); margin-bottom:8px;">🍏 Cómo instalar en iPhone / iPad (iOS)</div>
+        ${
+          isIOS && isInAppBrowser
+            ? `<div class="demo-notice" style="margin-bottom:10px;">${iconSVG("info", 16)}<span>Abriste el enlace desde una app externa (como Instagram). Tocá <strong>⋯</strong> o el ícono de brújula para abrir esta página en <strong>Safari</strong> y poder instalarla.</span></div>`
+            : isIOS && !isIOSSafari
+            ? `<div class="demo-notice" style="margin-bottom:10px;">${iconSVG("info", 16)}<span>Si estás usando Chrome en iPhone, el ícono <strong>Compartir</strong> ${iosShareSvg} aparece arriba a la derecha junto a la dirección, o abrí el link en <strong>Safari</strong>.</span></div>`
+            : ""
+        }
+        <div class="install-steps-list">
+          <div class="install-step-item">
+            <span class="install-step-badge">1</span>
+            <span>En <strong>Safari</strong>, tocá el botón <strong>Compartir</strong> ${iosShareSvg} en la barra inferior de tu pantalla.</span>
+          </div>
+          <div class="install-step-item">
+            <span class="install-step-badge">2</span>
+            <span>Deslizá las opciones hacia abajo y tocá <strong>"Agregar a inicio"</strong> (o <em>Add to Home Screen</em>).</span>
+          </div>
+          <div class="install-step-item">
+            <span class="install-step-badge">3</span>
+            <span>Tocá <strong>"Agregar"</strong> arriba a la derecha. ¡Listo! Se abrirá en pantalla completa con el ícono de Gigi Viandas.</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const androidBlock = `
+      <div>
+        <div style="font-size:0.86rem; font-weight:800; color:var(--ink); margin-bottom:8px;">📱 Cómo instalar en Android (Chrome)</div>
+        <div class="install-steps-list">
+          <div class="install-step-item">
+            <span class="install-step-badge">1</span>
+            <span>Tocá el menú de los <strong>3 puntitos (⋮)</strong> arriba a la derecha en Chrome.</span>
+          </div>
+          <div class="install-step-item">
+            <span class="install-step-badge">2</span>
+            <span>Elegí <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong> y confirmá.</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    body.innerHTML = `
+      <div style="text-align:center; margin-bottom:16px;">
+        <img src="./assets/apple-touch-icon.png" alt="Ícono Gigi Viandas" style="width:74px; height:74px; margin:0 auto 10px; border-radius:18px; box-shadow:var(--shadow-sm); border:1px solid var(--border);">
+        <h4 style="font-family:var(--font-display); font-size:1.22rem; margin-bottom:4px;">Llevá Gigi Viandas en tu pantalla</h4>
+        <p style="font-size:0.86rem; color:var(--ink-secondary);">
+          Abrila a pantalla completa como una app sin ocupar espacio ni pasar por la tienda.
+        </p>
+      </div>
+      ${
+        canNativePrompt
+          ? `<button type="button" class="btn btn-primary btn-block" id="btnTriggerNativeInstall" style="margin-bottom:16px;">Instalar App ahora</button>`
+          : ""
+      }
+      ${isIOS ? iosBlock + androidBlock : androidBlock + `<div style="height:14px;"></div>` + iosBlock}
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
      Control de Overlays, Drawer y Modales
      ------------------------------------------------------------------------ */
   function syncOverlay() {
@@ -1162,6 +1289,10 @@
       renderOrdersModal();
       openModal("ordersModal");
     });
+    const btnInstall = document.getElementById("btnInstallApp");
+    if (btnInstall) {
+      btnInstall.addEventListener("click", handleInstallClick);
+    }
 
     // Overlay click closes everything
     document.getElementById("globalOverlay").addEventListener("click", () => {
@@ -1444,6 +1575,13 @@
         }
         return;
       }
+
+      // Native PWA install button inside modal
+      if (target.closest("#btnTriggerNativeInstall")) {
+        closeAllModals();
+        handleInstallClick();
+        return;
+      }
     });
 
     // Form change & input listeners (delegated)
@@ -1501,6 +1639,27 @@
         state.checkout.cashPayWith = t.value;
       }
     });
+
+    // PWA Install Prompt y detección automática de instalación
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      syncInstallButtonVisibility();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      state.deferredInstallPrompt = null;
+      document.body.classList.add("is-standalone");
+      const btn = document.getElementById("btnInstallApp");
+      if (btn) btn.hidden = true;
+      closeAllModals();
+      showToast("¡Gigi Viandas se instaló en tu dispositivo!", "success");
+    });
+
+    const standaloneQuery = window.matchMedia("(display-mode: standalone)");
+    if (standaloneQuery.addEventListener) {
+      standaloneQuery.addEventListener("change", syncInstallButtonVisibility);
+    }
 
     // Scrollspy para header desktop y bottom nav móvil
     setupScrollSpy();
@@ -1563,6 +1722,7 @@
     renderPlansSection();
     renderSpecialties();
     syncCartBadges();
+    syncInstallButtonVisibility();
     bindEvents();
     setupServiceWorker();
   }

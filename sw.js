@@ -1,5 +1,5 @@
 /* Gigi Viandas — Service Worker minimalista (Network-First) para PWA en GitHub Pages */
-const CACHE_NAME = "gigi-viandas-v1";
+const CACHE_NAME = "gigi-viandas-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,9 @@ const CORE_ASSETS = [
   "./app.js",
   "./manifest.json",
   "./assets/logo-gigi.png",
-  "./assets/icon-192.png"
+  "./assets/icon-192.png",
+  "./assets/apple-touch-icon.png",
+  "./assets/icon-maskable-512.png"
 ];
 
 self.addEventListener("install", (event) => {

@@ -56,6 +56,7 @@
   --header-h: 72px;
   --bottom-nav-h: 68px;
   --container-max: 1200px;
+  --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -139,7 +140,7 @@ a {
   border-bottom: 1px solid var(--border);
   font-size: 0.8rem;
   color: var(--ink-secondary);
-  padding: 8px 16px;
+  padding: calc(8px + var(--safe-top)) 16px 8px;
 }
 
 .top-banner-inner {
@@ -295,6 +296,108 @@ a {
   border-color: var(--primary-border);
   background: var(--primary-soft);
   color: var(--primary);
+}
+
+.btn-install-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btn-install-header:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-install-header .install-label-full {
+  display: none;
+}
+
+.btn-install-header .install-label-short {
+  display: inline;
+}
+
+@media (min-width: 460px) {
+  .btn-install-header {
+    padding: 9px 14px;
+    font-size: 0.82rem;
+  }
+
+  .btn-install-header .install-label-full {
+    display: inline;
+  }
+
+  .btn-install-header .install-label-short {
+    display: none;
+  }
+}
+
+/* Ocultar el botón automáticamente si se abrió como app instalada (Android / iOS / PC) */
+body.is-standalone .btn-install-header,
+.btn-install-header[hidden] {
+  display: none !important;
+}
+
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  .btn-install-header {
+    display: none !important;
+  }
+}
+
+.install-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.install-step-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ios-share-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #E8F3FF;
+  color: #007AFF;
+  margin: 0 2px;
 }
 
 .cart-trigger-desktop {
